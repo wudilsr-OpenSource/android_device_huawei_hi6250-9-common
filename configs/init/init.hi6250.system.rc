@@ -1,0 +1,3 @@
+on early-boot
+    # Balong RIL includes the hardware SKU in AT^USERAGENTCFG.
+    setprop ro.hw.oemName ${ro.boot.product.hardware.sku}
