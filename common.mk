@@ -176,6 +176,9 @@ PRODUCT_COPY_FILES += \
     $(COMMON_PATH)/configs/init/fstab.hi6250:$(TARGET_COPY_OUT_RAMDISK)/fstab.hi6250 \
     $(COMMON_PATH)/configs/init/fstab.hi6250:$(TARGET_COPY_OUT_VENDOR)/etc/fstab.hi6250 \
     $(COMMON_PATH)/configs/init/fstab.modem:$(TARGET_COPY_OUT_VENDOR)/etc/fstab.modem \
+    $(COMMON_PATH)/configs/init/fstab.zram1280m:$(TARGET_COPY_OUT_VENDOR)/etc/fstab.zram1280m \
+    $(COMMON_PATH)/configs/init/fstab.zram1536m:$(TARGET_COPY_OUT_VENDOR)/etc/fstab.zram1536m \
+    $(COMMON_PATH)/configs/init/fstab.zram2240m:$(TARGET_COPY_OUT_VENDOR)/etc/fstab.zram2240m \
     $(COMMON_PATH)/configs/init/init.hi6250.system.rc:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/init/init.hi6250.system.rc
 
 # Keymaster
