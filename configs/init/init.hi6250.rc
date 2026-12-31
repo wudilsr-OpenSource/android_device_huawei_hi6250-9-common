@@ -672,26 +672,6 @@ on post-fs-data
     chown media camera /data/vendor/camera/img
     chmod 770 /data/vendor/camera/img
 
-    service shlogd /system/bin/shs
-    class late_start
-    user root
-    group system
-    disabled
-    writepid /dev/cpuset/background/tasks
-
-    service shex /system/bin/shex -p
-    user root
-    group system
-    disabled
-    oneshot
-    on property:sys.shlogd=0
-    stop shlogd
-    on property:sys.shlogd=1
-    start shlogd
-
-on data_ready
-    exec u:r:blkcginit:s0 root root -- /vendor/bin/sh /vendor/etc/blkcg_init.sh 0 0
-
 on property:service.bootanim.exit=1
     write /sys/class/devfreq/ddrfreq/max_freq 933000000
     write /sys/class/devfreq/ddrfreq/min_freq 933000000

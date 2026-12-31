@@ -199,8 +199,6 @@ on boot
     chmod 0660 /sys/class/hw_power/charger/acr/acr_rt_detect
     chown system system /sys/class/hw_power/charger/acr/acr_rt_detect
     chmod 664 /sys/class/dual_role_usb/otg_default/mode
-    chmod 0660 /sys/class/misc/hw_bfm/bfm_ctl
-    chown system system /sys/class/misc/hw_bfm/bfm_ctl
     chown system system /dev/hw_bfm
     chmod 0660 /dev/hw_bfm
 #pg msg policy
@@ -229,7 +227,6 @@ on property:vold.decrypt=trigger_restart_framework
     trigger restart-sdcardfs
     trigger start_main_class
     trigger start_latestart_class
-    trigger start_other_action
     trigger data_ready
 
 on property:sys.factory_pwr_ctrl=true
@@ -254,10 +251,6 @@ on property:init.svc.zygote=stopped
 
 on start_latestart_class
     class_start late_start
-
-on start_other_action
-    #lwx275552  DTS2016092904644 delete (start gpsdaemon)
-    exec /system/bin/start_110x_service.sh
 
 on nonencrypted
     trigger start_latestart_class
@@ -288,80 +281,9 @@ service preparesdservice /system/bin/vdc volume storagetosd
    disabled
    oneshot
 
-## vowifi iked defalut start
-## Service definition
-service iked /system/vendor/bin/iked
-#    interface vendor.huawei.hardware.iked@1.0::IIkedDevice default
-    class late_start
-    user root
-	disabled
-    group system wakelock
-    seclabel u:r:iked:s0
-	
-on property:ro.vendor.config.hw_vowifi=true
-    start iked
-	
-service modemlogcat /vendor/bin/modemlogcat_lte -z -l
-    class late_start
-    user root
-    group system radio
-    disabled
-    oneshot
-    writepid /dev/cpuset/system-background/tasks /dev/cpuctl/bg_non_interactive/tasks /dev/stune/system-background/tasks /dev/blkio/system-background/tasks
-
-
-service modematserver /vendor/bin/modemlogcat_lte -f hidp
-#    interface vendor.huawei.hardware.modemlogcat@1.0::IModemlogcat default
-    class late_start
-    user root
-    group system radio
-    disabled
-    oneshot
-    writepid /dev/cpuset/system-background/tasks /dev/cpuctl/bg_non_interactive/tasks /dev/stune/system-background/tasks /dev/blkio/system-background/tasks
-
-# Record boot complete metrics for modemlogcat
 on property:sys.boot_completed=0
     setprop vendor.boot_completed 0
+
 on property:sys.boot_completed=1
     setprop vendor.boot_completed 1
-
-# Service for mdoemchr - moved to /vendor/hisi/ap/system/core/modemchr/
-
-service hw_cdma_service /system/bin/hw_cdmamodem_service /dev/acm_cdma_log /dev/ttySPI3 /dev/ttySPI1
-    class main
-    user root
-    disabled
-
-service ddrtest /system/bin/do_ddrtest
-    user root
-    disabled
-    oneshot
-
-service stop_ddrtest /system/bin/do_ddrtest
-    user root
-    disabled
-    oneshot
-
-#limit current through thermal-daemon --limit_current(-l)
-service limit_current /system/bin/limit_current -l
-    user system
-    group system
-    disabled
-
-
-#on property:debug.rt.ddr.test=1
-#    stop ddrtest
-#    start ddrtest
-#on property:debug.rt.ddr.test=2
-#    start ddrtest
-#on property:debug.rt.ddr.test=3
-#    start ddrtest
-#on property:debug.rt.ddr.test=4
-#    start stop_ddrtest
-
-service mapper /system/bin/sh /vendor/bin/mappersh
-    class late_start
-    user root
-    group system
-    disabled
-    seclabel u:r:mapper:s0
+    write /sys/class/misc/hw_bfm/boot_success 1

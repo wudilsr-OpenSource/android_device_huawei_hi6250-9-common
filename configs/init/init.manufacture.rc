@@ -57,23 +57,5 @@ service oeminfo_nvm /vendor/bin/oeminfo_nvm_server
     ioprio rt 4
     seclabel u:r:oeminfo_nvm:s0
 
-service diagserver /vendor/bin/diagserver
-    class main
-    user root
-    disabled
-
-service fcs /vendor/bin/fcs
-    class main
-    disabled
-
-service multichannel /vendor/bin/multichannel
-    class main
-    group root system radio graphics
-    disabled
-
-on property:ro.runmode=factory
-    start fcs
-    start multichannel
-
 on property:sys.boot_completed=1
     setprop ro.odm.boot_completed 1

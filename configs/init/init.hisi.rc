@@ -208,13 +208,3 @@ on property:ro.build.type=eng
 
 on property:ro.build.type=eng
     write /proc/sys/kernel/kptr_restrict 0
-
-service gcovd /vendor/bin/gcovd
-    disabled
-    class core
-    user root
-    group root
-    oneshot
-
-on property:ro.vendor.build.gcov=y
-    start gcovd
