@@ -1,3 +1,13 @@
+# Power HAL
+vendor.powerhal.config         u:object_r:vendor_hisi_power_config_prop:s0 exact string
+vendor.powerhal.init           u:object_r:vendor_hisi_power_config_prop:s0 exact bool
+vendor.powerhal.interaction.min    u:object_r:vendor_hisi_power_config_prop:s0 exact uint
+vendor.powerhal.interaction.max    u:object_r:vendor_hisi_power_config_prop:s0 exact uint
+vendor.powerhal.interaction.offset u:object_r:vendor_hisi_power_config_prop:s0 exact uint
+vendor.powerhal.state          u:object_r:vendor_hisi_power_state_prop:s0 exact string
+vendor.powerhal.audio          u:object_r:vendor_hisi_power_state_prop:s0 exact string
+vendor.powerhal.rendering      u:object_r:vendor_hisi_power_state_prop:s0 exact string
+
 # Fastbootd
 ro.fastbootd.available         u:object_r:exported_default_prop:s0
 

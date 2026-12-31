@@ -1,5 +1,7 @@
 get_prop(vendor_init, system_prop)
 get_prop(vendor_init, bootanim_system_prop)
 set_prop(vendor_init, vendor_hisi_camera_prop)
+set_prop(vendor_init, vendor_hisi_power_config_prop)
+set_prop(vendor_init, vendor_hisi_power_state_prop)
 
 

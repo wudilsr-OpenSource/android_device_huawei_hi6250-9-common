@@ -8,3 +8,6 @@ vendor_public_prop(vendor_hisi_telephony_prop)
 
 # Camera properties read by cameraserver and the camera blobs.
 vendor_public_prop(vendor_hisi_camera_prop)
+
+vendor_internal_prop(vendor_hisi_power_config_prop)
+vendor_internal_prop(vendor_hisi_power_state_prop)
