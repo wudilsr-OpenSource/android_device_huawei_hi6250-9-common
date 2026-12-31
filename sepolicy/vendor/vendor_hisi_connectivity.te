@@ -1,4 +1,5 @@
 get_prop(vendor_hisi_connectivity, default_prop)
+allow vendor_hisi_connectivity block_device:dir { search };
 allow vendor_hisi_connectivity block_device:blk_file { getattr open read };
 allow vendor_hisi_connectivity device:chr_file { getattr ioctl open read setattr write };
 allow vendor_hisi_connectivity init:unix_stream_socket { connectto };
@@ -15,6 +16,7 @@ allow vendor_hisi_connectivity vendor_data_file:lnk_file { create read rename un
 allow vendor_hisi_connectivity vendor_hisi_connectivity:capability { chown dac_override fowner fsetid sys_nice };
 allow vendor_hisi_connectivity vendor_hisi_connectivity:netlink_socket { bind create read write };
 allow vendor_hisi_connectivity vendor_toolbox_exec:file { execute_no_trans };
+allow vendor_hisi_connectivity wpa_data_file:dir { search };
 allow vendor_hisi_connectivity wpa_data_file:file { getattr setattr };
 
 # Also covers ro.connectivity.sub_chiptype (see property_contexts).

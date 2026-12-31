@@ -6,7 +6,7 @@ allow hal_camera_default hal_graphics_composer_default:fd use;
 allow hal_camera_default hal_sensors_hwservice:hwservice_manager find;
 allow hal_camera_default memory_latency_device:chr_file rw_file_perms;
 allow hal_camera_default memtrackproxy_service:service_manager find;
-allow hal_camera_default oeminfo_device:dir { remove_name write };
+allow hal_camera_default oeminfo_device:dir { remove_name search write };
 allow hal_camera_default oeminfo_device:file { getattr open read unlink };
 allow hal_camera_default oeminfo_nvm:unix_stream_socket connectto;
 allow hal_camera_default oeminfo_socket:sock_file write;
