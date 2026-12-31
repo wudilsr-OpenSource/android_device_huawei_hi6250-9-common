@@ -3,7 +3,7 @@ on early-init
 on init
 
 on early-fs
-    wait /dev/block/by-name/oeminfo
+    wait /dev/block/platform/hi_mci.0/by-name/oeminfo
     start oeminfo_nvm
 
 on fs

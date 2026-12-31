@@ -3,7 +3,8 @@ import  /vendor/etc/init/charger/init.chip.usb.rc
 on early-init
 
 on init
-    write /sys/module/hisi_nve/parameters/nve /dev/block/by-name/nvme
+    wait /dev/block/platform/hi_mci.0/by-name/nvme
+    write /sys/module/hisi_nve/parameters/nve /dev/block/platform/hi_mci.0/by-name/nvme
     #change nve device visit permission
     wait /dev/nve0
     chmod 0770 /dev/nve0
