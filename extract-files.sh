@@ -92,8 +92,21 @@ function blob_fixup() {
             "${PATCHELF}" --replace-needed "libprotobuf-cpp-lite.so" "libprotobuf-cpp-lite-v29.so" "${2}"
             ;;
         vendor/etc/init/android.hardware.drm@1.1-service.widevine.rc)
-            sed -i '/setenv LD_LIBRARY_PATH \/vendor\/preavs\/lib:\/vendor\/wv_lib/d' "${2}"
-            sed -i 's|/vendor/preavs/bin/hw/|/vendor/bin/hw/|g' "${2}"
+            # Both stock layouts install into /vendor. Declare the inherited factories too.
+            sed -Ei '
+                /setenv LD_LIBRARY_PATH \/(vendor\/)?preavs\/lib(:\/vendor\/wv_lib)?[[:space:]]*$/d
+                s# /(vendor/)?preavs/bin/hw/# /vendor/bin/hw/#
+                /^[[:space:]]*interface android\.hardware\.drm@1\.0::I(Crypto|Drm)Factory widevine[[:space:]]*$/d
+                /^[[:space:]]*interface android\.hardware\.drm@1\.1::I(Crypto|Drm)Factory widevine[[:space:]]*$/ {
+                    h
+                    s/@1\.1::/@1.0::/
+                    G
+                }
+            ' "${2}"
+            ;;
+        vendor/etc/init/vendor.huawei.hardware.fm@1.0-service.rc)
+            # IFmControl is prebuilt-only. Keep the explicit property-based start.
+            sed -i '/^[[:space:]]*interface vendor\.huawei\.hardware\.fm@1\.0::IFmControl default[[:space:]]*$/d' "${2}"
             ;;
         vendor/etc/init/android.hardware.secure_element@1.0-service.rc)
             sed -i 's/android.hardware.secure_element@1.0-service/android.hardware.secure_element@1.0-service.hisi/g' "${2}"
