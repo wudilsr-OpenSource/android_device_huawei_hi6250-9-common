@@ -73,17 +73,7 @@ service multichannel /vendor/bin/multichannel
 
 on property:ro.runmode=factory
     start fcs
-    start fmd
     start multichannel
 
-service fmd /vendor/bin/fmd
-    class main
-    user root
-    group system log
-    seclabel u:r:fmdserver:s0
-
-service data_cleanner /system/bin/data_cleaner
-    class core
-    oneshot
 on property:sys.boot_completed=1
     setprop ro.odm.boot_completed 1

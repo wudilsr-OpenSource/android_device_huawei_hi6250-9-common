@@ -39,9 +39,6 @@ on init
     chmod 660 /sys/devices/system/cpu/cpu4/cpufreq/scaling_max_freq
     chown system system /sys/devices/system/cpu/cpu4/cpufreq/scaling_min_freq
     chmod 660 /sys/devices/system/cpu/cpu4/cpufreq/scaling_min_freq
-    chown system system /sys/devices/system/cpu/cpufreq/boost
-    chmod 660 /sys/devices/system/cpu/cpufreq/boost
-
     chown system system /sys/devices/virtual/thermal/thermal_zone0/boost
     chmod 660 /sys/devices/virtual/thermal/thermal_zone0/boost
     chown system system /sys/devices/virtual/thermal/thermal_zone0/boost_timeout
@@ -268,7 +265,6 @@ on property:sys.boot_completed=1
     write /sys/kernel/hmp/up_threshold 978
     write /sys/kernel/hmp/down_threshold 672
     write /sys/kernel/set_hmp_thresholds/enable 1
-    write /sys/devices/system/cpu/cpufreq/boost 0
     write /sys/kernel/eas/boost 0
     write /sys/kernel/eas/boot_boost 0
     write /sys/kernel/eas/capacity_margin 1860
@@ -276,10 +272,6 @@ on property:sys.boot_completed=1
 
 
 on fs
-    # mount mtd partitions
-    #mkdir /patch_hw 0775 system system
-    export ANDROID_STORAGE ""
-
     mount_all /vendor/etc/fstab.${ro.hardware}
 
     chown root root /sec_storage
@@ -627,7 +619,6 @@ on charger
     chown system system /sys/devices/platform/huawei_batt_info/official
     
     setprop sys.usb.configfs 0
-    setprop persist.sys.usb.config mass_storage
     
     class_start charger
 
@@ -672,8 +663,6 @@ on post-fs-data
     setprop vendor.camera.dis.flag 2
     setprop vendor.camera.drop.buffer 1
 
-    setprop ro.hwcamera.SlowMotionZoom 0
-
     mkdir /data/vendor/camera
     chown media camera /data/vendor/camera
     chmod 771 /data/vendor/camera
@@ -699,22 +688,6 @@ on post-fs-data
     stop shlogd
     on property:sys.shlogd=1
     start shlogd
-
-#Added by wx325225, @2015-12-21 for goldeneye begin
-service goldeneye /system/bin/goldeneye
-    class main
-    user root
-    group root
-#Added by wx325225, @2015-12-21 for goldeneye end
-
-service defragd /system/bin/defragd
-    class late_start
-
-on property:init.svc.zygote=stopped
-    stop defragd
-
-on property:init.svc.zygote=running && property:sys.userdata_is_ready=1
-    start defragd
 
 on data_ready
     exec u:r:blkcginit:s0 root root -- /vendor/bin/sh /vendor/etc/blkcg_init.sh 0 0
@@ -764,16 +737,3 @@ service bugreport /system/bin/dumpstate -d -p -B -z \
     disabled
     oneshot
     keycodes 114 115 116
-
-service unrmd /system/vendor/bin/unrmd
-    class late_start
-    user root
-    group system
-    oneshot
-
-service gpuassistant /system/bin/gpuassistant
-    class core
-    user system
-    group system
-
-
